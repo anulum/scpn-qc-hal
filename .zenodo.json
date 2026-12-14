@@ -1,0 +1,19 @@
+{
+  "creators": [
+    {
+      "affiliation": "ANULUM",
+      "name": "Šotek, Miroslav",
+      "orcid": "0009-0009-3560-0851"
+    }
+  ],
+  "description": "Repository validation tooling, design and two computational prototypes (an offline single-shot IQ capture reader and its wire vocabulary) for a provider-neutral hardware abstraction layer: device snapshots, capability and freshness checks, submission decisions, recoverable attempt receipts and bounded readers of measurement records. No device access is provided.",
+  "keywords": [
+    "quantum hardware abstraction",
+    "device capabilities",
+    "job recovery",
+    "IQ readout data"
+  ],
+  "license": "AGPL-3.0-or-later",
+  "title": "SCPN QC HAL",
+  "upload_type": "software"
+}

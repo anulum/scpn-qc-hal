@@ -1,0 +1,33 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "author": [
+    {
+      "affiliation": {
+        "name": "ANULUM",
+        "type": "Organization"
+      },
+      "email": "protoscience@anulum.li",
+      "familyName": "Šotek",
+      "givenName": "Miroslav",
+      "id": "https://orcid.org/0009-0009-3560-0851",
+      "type": "Person"
+    }
+  ],
+  "codeRepository": "https://github.com/anulum/scpn-qc-hal",
+  "description": "Repository validation tooling, design and two computational prototypes (an offline single-shot IQ capture reader and its wire vocabulary) for a provider-neutral hardware abstraction layer: device snapshots, capability and freshness checks, submission decisions, recoverable attempt receipts and bounded readers of measurement records. No device access is provided.",
+  "developmentStatus": "https://www.repostatus.org/#concept",
+  "issueTracker": "https://github.com/anulum/scpn-qc-hal/issues",
+  "keywords": [
+    "quantum hardware abstraction",
+    "device capabilities",
+    "job recovery",
+    "IQ readout data"
+  ],
+  "license": "https://spdx.org/licenses/AGPL-3.0-or-later",
+  "name": "SCPN QC HAL",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "type": "SoftwareSourceCode",
+  "url": "https://anulum.li/"
+}

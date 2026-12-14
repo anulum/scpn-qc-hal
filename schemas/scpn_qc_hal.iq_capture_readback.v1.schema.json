@@ -1,0 +1,61 @@
+{
+  "$id": "scpn_qc_hal.iq_capture_readback.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The iq-capture-readback.v1 report written by scpn_qc_hal.iq_capture: the identity and cardinalities of one validated single-shot IQ capture. Rules beyond this schema, enforced by the reader: metadata_sha256 and capture_sha256 are the SHA-256 of the exact input bytes; the capture names that metadata digest; block and shot identifiers are unique; a raw capture is integrated with the declared weights over the declared window. The normalised shots are not part of the report.",
+  "properties": {
+    "blocks": {
+      "maximum": 256,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "capture_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "channel": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+      "type": "string"
+    },
+    "epoch": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+      "type": "string"
+    },
+    "evidence": {
+      "enum": [
+        "measured",
+        "simulated"
+      ]
+    },
+    "metadata_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "profile": {
+      "const": "iq-capture-readback.v1"
+    },
+    "representation": {
+      "enum": [
+        "integrated",
+        "raw"
+      ]
+    },
+    "shots": {
+      "maximum": 16384,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "blocks",
+    "capture_sha256",
+    "channel",
+    "epoch",
+    "evidence",
+    "metadata_sha256",
+    "profile",
+    "representation",
+    "shots"
+  ],
+  "type": "object"
+}

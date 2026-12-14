@@ -1,0 +1,73 @@
+{
+  "profile": "iq-shots.v1",
+  "metadata_sha256": "fbb7cd6cefa0405eb161b1bed21f5d29f5a229a559b7be77be6c6d825721cd0c",
+  "epoch": "epoch-1",
+  "representation": "raw",
+  "blocks": [
+    {
+      "block_id": "b0",
+      "cooldown": "cd-1",
+      "calibration": "cal-2",
+      "acquired_ns": 99,
+      "shots": [
+        {
+          "shot_id": "s0",
+          "prepared": 0,
+          "instrument": null,
+          "values": [
+            [
+              99,
+              99
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              6,
+              8
+            ]
+          ]
+        },
+        {
+          "shot_id": "s1",
+          "prepared": 1,
+          "instrument": 1,
+          "values": [
+            [
+              0,
+              0
+            ],
+            [
+              -2,
+              1
+            ],
+            [
+              3,
+              -5
+            ]
+          ]
+        },
+        {
+          "shot_id": "s2",
+          "prepared": 1,
+          "instrument": "abstain",
+          "values": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

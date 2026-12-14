@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "argv": [
+        "scpn-qc-hal",
+        "iq-capture",
+        "read",
+        "metadata.json",
+        "capture.json"
+      ],
+      "exit": 0,
+      "files": {
+        "capture.json": "{\n  \"profile\": \"iq-shots.v1\",\n  \"metadata_sha256\": \"fbb7cd6cefa0405eb161b1bed21f5d29f5a229a559b7be77be6c6d825721cd0c\",\n  \"epoch\": \"epoch-1\",\n  \"representation\": \"raw\",\n  \"blocks\": [\n    {\n      \"block_id\": \"b0\",\n      \"cooldown\": \"cd-1\",\n      \"calibration\": \"cal-2\",\n      \"acquired_ns\": 99,\n      \"shots\": [\n        {\n          \"shot_id\": \"s0\",\n          \"prepared\": 0,\n          \"instrument\": null,\n          \"values\": [\n            [\n              99,\n              99\n            ],\n            [\n              2,\n              4\n            ],\n            [\n              6,\n              8\n            ]\n          ]\n        },\n        {\n          \"shot_id\": \"s1\",\n          \"prepared\": 1,\n          \"instrument\": 1,\n          \"values\": [\n            [\n              0,\n              0\n            ],\n            [\n              -2,\n              1\n            ],\n            [\n              3,\n              -5\n            ]\n          ]\n        },\n        {\n          \"shot_id\": \"s2\",\n          \"prepared\": 1,\n          \"instrument\": \"abstain\",\n          \"values\": [\n            [\n              0,\n              0\n            ],\n            [\n              1,\n              1\n            ],\n            [\n              1,\n              1\n            ]\n          ]\n        }\n      ]\n    }\n  ]\n}\n",
+        "metadata.json": "{\n  \"profile\": \"iq-acquisition.v1\",\n  \"channel\": \"readout-A\",\n  \"calibration\": \"cal-2\",\n  \"clock\": \"lab-clock\",\n  \"protocol\": \"prepare-measure\",\n  \"permissions_ref\": \"synthetic-example\",\n  \"evidence\": \"simulated\",\n  \"unit\": \"V\",\n  \"axes\": \"I+jQ\",\n  \"sample_rate_hz\": 10000,\n  \"window_samples\": [\n    1,\n    3\n  ],\n  \"convention\": \"mean_z_conj_w\",\n  \"weights\": [\n    [\n      1,\n      0\n    ],\n    [\n      0,\n      1\n    ]\n  ]\n}\n"
+      },
+      "name": "read-valid",
+      "report": {
+        "blocks": 1,
+        "capture_sha256": "25879acfd1d0318b30c0c1055e6185b7dc6911ab9f5ca71bf7210ad6e4622f5e",
+        "metadata_sha256": "fbb7cd6cefa0405eb161b1bed21f5d29f5a229a559b7be77be6c6d825721cd0c",
+        "profile": "iq-capture-readback.v1",
+        "representation": "raw",
+        "shots": 3
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-hal",
+        "iq-capture",
+        "read",
+        "metadata.json",
+        "capture.json"
+      ],
+      "exit": 2,
+      "files": {
+        "capture.json": "{\n  \"profile\": \"iq-shots.v1\",\n  \"metadata_sha256\": \"fbb7cd6cefa0405eb161b1bed21f5d29f5a229a559b7be77be6c6d825721cd0c\",\n  \"epoch\": \"epoch-1\",\n  \"representation\": \"raw\",\n  \"blocks\": [\n    {\n      \"block_id\": \"b0\",\n      \"cooldown\": \"cd-1\",\n      \"calibration\": \"cal-2\",\n      \"acquired_ns\": 99,\n      \"shots\": [\n        {\n          \"shot_id\": \"s0\",\n          \"prepared\": 0,\n          \"instrument\": null,\n          \"values\": [\n            [\n              99,\n              99\n            ],\n            [\n              2,\n              4\n            ],\n            [\n              6,\n              8\n            ]\n          ]\n        },\n        {\n          \"shot_id\": \"s1\",\n          \"prepared\": 1,\n          \"instrument\": 1,\n          \"values\": [\n            [\n              0,\n              0\n            ],\n            [\n              -2,\n              1\n            ],\n            [\n              3,\n              -5\n            ]\n          ]\n        },\n        {\n          \"shot_id\": \"s2\",\n          \"prepared\": 1,\n          \"instrument\": \"abstain\",\n          \"values\": [\n            [\n              0,\n              0\n            ],\n            [\n              1,\n              1\n            ],\n            [\n              1,\n              1\n            ]\n          ]\n        }\n      ]\n    }\n  ]\n}\n",
+        "metadata.json": "{\n  \"profile\": \"iq-acquisition.v1\",\n  \"channel\": \"readout-B\",\n  \"calibration\": \"cal-2\",\n  \"clock\": \"lab-clock\",\n  \"protocol\": \"prepare-measure\",\n  \"permissions_ref\": \"synthetic-example\",\n  \"evidence\": \"simulated\",\n  \"unit\": \"V\",\n  \"axes\": \"I+jQ\",\n  \"sample_rate_hz\": 10000,\n  \"window_samples\": [\n    1,\n    3\n  ],\n  \"convention\": \"mean_z_conj_w\",\n  \"weights\": [\n    [\n      1,\n      0\n    ],\n    [\n      0,\n      1\n    ]\n  ]\n}\n"
+      },
+      "name": "read-other-metadata",
+      "report": {
+        "reason": "capture uses different acquisition metadata",
+        "status": "inadmissible"
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-hal",
+        "iq-capture",
+        "read",
+        "metadata.json",
+        "capture.json"
+      ],
+      "exit": 2,
+      "files": {
+        "capture.json": "{\n  \"profile\": \"iq-shots.v1\",\n  \"metadata_sha256\": \"fbb7cd6cefa0405eb161b1bed21f5d29f5a229a559b7be77be6c6d825721cd0c\",\n  \"epoch\": \"epoch-1\",\n  \"representation\": \"raw\",\n  \"blocks\": [\n    {\n      \"block_id\": \"b0\",\n      \"cooldown\": \"cd-1\",\n      \"calibration\": \"cal-2\",\n      \"acquired_ns\": 99,\n      \"shots\": [\n        {\n          \"shot_id\": \"s0\",\n          \"prepared\": 0,\n          \"instrument\": null,\n          \"values\": [\n            [\n              99,\n              99\n            ],\n            [\n              2,\n              4\n            ],\n            [\n              6,\n              8\n            ]\n          ]\n        },\n        {\n          \"shot_id\": \"s1\",\n          \"prepared\": 1,\n          \"instrument\": 1,\n          \"values\": [\n            [\n              0,\n              0\n            ],\n            [\n              -2,\n              1\n            ],\n            [\n              3,\n              -5\n            ]\n          ]\n        },\n        {\n          \"shot_id\": \"s2\",\n          \"prepared\": 1,\n          \"instrument\": \"abstain\",\n          \"values\": [\n            [\n              0,\n              0\n            ],\n            [\n              1,\n              1\n            ],\n            [\n              1,\n              1\n            ]\n          ]\n        }\n      ]\n    }\n  ]\n}\n",
+        "metadata.json": "{\n  \"profile\": \"iq-acquisition.v2\",\n  \"channel\": \"readout-A\",\n  \"calibration\": \"cal-2\",\n  \"clock\": \"lab-clock\",\n  \"protocol\": \"prepare-measure\",\n  \"permissions_ref\": \"synthetic-example\",\n  \"evidence\": \"simulated\",\n  \"unit\": \"V\",\n  \"axes\": \"I+jQ\",\n  \"sample_rate_hz\": 10000,\n  \"window_samples\": [\n    1,\n    3\n  ],\n  \"convention\": \"mean_z_conj_w\",\n  \"weights\": [\n    [\n      1,\n      0\n    ],\n    [\n      0,\n      1\n    ]\n  ]\n}\n"
+      },
+      "name": "read-other-profile",
+      "report": {
+        "reason": "unsupported IQ profile",
+        "status": "inadmissible"
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-hal",
+        "iq-capture",
+        "read",
+        "absent.json",
+        "capture.json"
+      ],
+      "exit": 2,
+      "files": {
+        "capture.json": "{\n  \"profile\": \"iq-shots.v1\",\n  \"metadata_sha256\": \"fbb7cd6cefa0405eb161b1bed21f5d29f5a229a559b7be77be6c6d825721cd0c\",\n  \"epoch\": \"epoch-1\",\n  \"representation\": \"raw\",\n  \"blocks\": [\n    {\n      \"block_id\": \"b0\",\n      \"cooldown\": \"cd-1\",\n      \"calibration\": \"cal-2\",\n      \"acquired_ns\": 99,\n      \"shots\": [\n        {\n          \"shot_id\": \"s0\",\n          \"prepared\": 0,\n          \"instrument\": null,\n          \"values\": [\n            [\n              99,\n              99\n            ],\n            [\n              2,\n              4\n            ],\n            [\n              6,\n              8\n            ]\n          ]\n        },\n        {\n          \"shot_id\": \"s1\",\n          \"prepared\": 1,\n          \"instrument\": 1,\n          \"values\": [\n            [\n              0,\n              0\n            ],\n            [\n              -2,\n              1\n            ],\n            [\n              3,\n              -5\n            ]\n          ]\n        },\n        {\n          \"shot_id\": \"s2\",\n          \"prepared\": 1,\n          \"instrument\": \"abstain\",\n          \"values\": [\n            [\n              0,\n              0\n            ],\n            [\n              1,\n              1\n            ],\n            [\n              1,\n              1\n            ]\n          ]\n        }\n      ]\n    }\n  ]\n}\n"
+      },
+      "name": "read-missing-input",
+      "report": {
+        "reason": "cannot read input",
+        "status": "inadmissible"
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-hal"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "invalid-invocation",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-hal",
+        "submit",
+        "job"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "unknown-group",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-hal",
+        "iq-capture",
+        "submit",
+        "x"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "other-action",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+ "description": "Hand-written decision guards per module, from reading the source; independent of the tool's own enumeration.",
+ "modules": [
+  {
+   "guards": [
+    {
+     "count": 2,
+     "function": "main",
+     "kind": "return"
+    }
+   ],
+   "path": "src/scpn_qc_hal/command.py",
+   "tests": [
+    "tests/test_command.py"
+   ]
+  },
+  {
+   "guards": [
+    {
+     "count": 1,
+     "function": "_integrate",
+     "kind": "raise"
+    },
+    {
+     "count": 10,
+     "function": "load_capture",
+     "kind": "raise"
+    }
+   ],
+   "path": "src/scpn_qc_hal/iq_capture.py",
+   "tests": [
+    "tests/test_iq_capture.py"
+   ]
+  },
+  {
+   "guards": [
+    {
+     "count": 2,
+     "function": "original",
+     "kind": "raise"
+    },
+    {
+     "count": 1,
+     "function": "fields",
+     "kind": "raise"
+    },
+    {
+     "count": 1,
+     "function": "_unique",
+     "kind": "raise"
+    },
+    {
+     "count": 2,
+     "function": "document",
+     "kind": "raise"
+    },
+    {
+     "count": 1,
+     "function": "ident",
+     "kind": "raise"
+    },
+    {
+     "count": 1,
+     "function": "integer",
+     "kind": "raise"
+    },
+    {
+     "count": 2,
+     "function": "number",
+     "kind": "raise"
+    },
+    {
+     "count": 1,
+     "function": "pair",
+     "kind": "raise"
+    }
+   ],
+   "path": "src/scpn_qc_hal/iq_wire.py",
+   "tests": [
+    "tests/test_iq_wire.py"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+  "capabilities": [
+    {
+      "capability_id": "iq-capture",
+      "evidence": {
+        "coverage_scope": "src/scpn_qc_hal",
+        "test_modules": [
+          "tests/test_command.py",
+          "tests/test_iq_capture.py"
+        ],
+        "validation_anchor": "iq-capture"
+      },
+      "maturity": "computational_prototype",
+      "module": "scpn_qc_hal.iq_capture",
+      "public_entry_points": [
+        "Block",
+        "Capture",
+        "Shot",
+        "load_capture",
+        "main"
+      ],
+      "schema_ids_qualified": [
+        "scpn_qc_hal.iq_capture_readback.v1"
+      ]
+    },
+    {
+      "capability_id": "iq-wire",
+      "evidence": {
+        "coverage_scope": "src/scpn_qc_hal",
+        "test_modules": [
+          "tests/test_iq_wire.py"
+        ],
+        "validation_anchor": "iq-wire-vocabulary"
+      },
+      "maturity": "computational_prototype",
+      "module": "scpn_qc_hal.iq_wire",
+      "public_entry_points": [
+        "document",
+        "fields",
+        "ident",
+        "integer",
+        "number",
+        "original",
+        "pair",
+        "sha"
+      ],
+      "schema_ids_qualified": []
+    }
+  ],
+  "claims": [],
+  "domain_runtime_dependencies": [],
+  "evidence_maturity": "computational_prototype",
+  "lifecycle": "public_repository",
+  "owner_group": "SCPN-QUANTUM-COMPUTING-SYSTEMS",
+  "planned_owned_schema_ids": [
+    "scpn_qc_hal.iq_capture_readback.v1",
+    "scpn_qc_hal.device_snapshot.v1",
+    "scpn_qc_hal.capability_record.v1",
+    "scpn_qc_hal.submission_decision.v1",
+    "scpn_qc_hal.attempt_receipt.v1"
+  ],
+  "public_remote": "https://github.com/anulum/scpn-qc-hal",
+  "qualified_owned_schema_ids": [
+    "scpn_qc_hal.iq_capture_readback.v1"
+  ],
+  "repository_name": "SCPN-QC-HAL",
+  "tooling_python": {
+    "actual_version": "3.13.16",
+    "design_baseline": "3.13",
+    "development_lock_sha256": "2139af5125884ba8451780cb21565a57886c0f63b4602c23edf7fdb51e55ae58",
+    "supported_range": ">=3.13.16,<3.14"
+  },
+  "validation_profile": {
+    "id": "gotm.enterprise-repository-tier0.local-scaffold",
+    "profile_sha256": "f453a70eae008c41f8d26a1f495ec3636f64739bcedb9caac0bdf8774300905c",
+    "revision": "2026-10-04",
+    "standard_sha256": "8421674a61444474447fad2f4d2bfc54dc5a1ea12ae988785e57dbcab385938c"
+  }
+}

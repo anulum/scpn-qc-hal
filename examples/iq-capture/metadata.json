@@ -1,0 +1,27 @@
+{
+  "profile": "iq-acquisition.v1",
+  "channel": "readout-A",
+  "calibration": "cal-2",
+  "clock": "lab-clock",
+  "protocol": "prepare-measure",
+  "permissions_ref": "synthetic-example",
+  "evidence": "simulated",
+  "unit": "V",
+  "axes": "I+jQ",
+  "sample_rate_hz": 10000,
+  "window_samples": [
+    1,
+    3
+  ],
+  "convention": "mean_z_conj_w",
+  "weights": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ]
+}

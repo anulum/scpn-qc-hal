@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    {
+      "capability_id": "iq-capture",
+      "evidence": {
+        "coverage_scope": "src/scpn_qc_hal",
+        "test_modules": [
+          "tests/test_command.py",
+          "tests/test_iq_capture.py"
+        ],
+        "validation_anchor": "iq-capture"
+      },
+      "maturity": "computational_prototype",
+      "module": "scpn_qc_hal.iq_capture",
+      "public_entry_points": [
+        "Block",
+        "Capture",
+        "Shot",
+        "load_capture",
+        "main"
+      ],
+      "schema_ids_qualified": [
+        "scpn_qc_hal.iq_capture_readback.v1"
+      ]
+    },
+    {
+      "capability_id": "iq-wire",
+      "evidence": {
+        "coverage_scope": "src/scpn_qc_hal",
+        "test_modules": [
+          "tests/test_iq_wire.py"
+        ],
+        "validation_anchor": "iq-wire-vocabulary"
+      },
+      "maturity": "computational_prototype",
+      "module": "scpn_qc_hal.iq_wire",
+      "public_entry_points": [
+        "document",
+        "fields",
+        "ident",
+        "integer",
+        "number",
+        "original",
+        "pair",
+        "sha"
+      ],
+      "schema_ids_qualified": []
+    }
+  ],
+  "claims": [],
+  "evidence_maturity": "computational_prototype",
+  "lifecycle": "public_repository",
+  "qualified_owned_schema_ids": [
+    "scpn_qc_hal.iq_capture_readback.v1"
+  ],
+  "repository_name": "SCPN-QC-HAL",
+  "source_metadata": {
+    "path": "repository-domain.json",
+    "sha256": "769037bff20a20bcca441a2553dd57259f74525d61078b734a784cba52f4a58c"
+  }
+}
