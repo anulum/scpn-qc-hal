@@ -90,7 +90,7 @@ def integer(v: object, low: int = 0, high: int = 2**63 - 1) -> int:
 def number(v: object) -> float:
     """Read a finite binary64 quantity."""
     if isinstance(v, bool) or not isinstance(v, (int, float)):
-        raise ValueError("expected finite number")  # noqa: TRY004 - invalid wire value
+        raise ValueError("expected finite number")
     try:
         x = float(v)
     except OverflowError as exc:

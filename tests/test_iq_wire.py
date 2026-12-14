@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -32,7 +33,6 @@ def test_original_reads_a_regular_file_up_to_the_exact_limit(tmp_path: Path) -> 
         original(tmp_path / "absent")
 
 
-@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="named pipes are not available here")
 def test_original_refuses_a_named_pipe_without_blocking(tmp_path: Path) -> None:
     """A named pipe is not a regular file and is refused at once."""
     fifo = tmp_path / "events"
@@ -60,9 +60,10 @@ def test_document_decodes_one_closed_versioned_object() -> None:
     assert document(b'{"profile": "p.v1", "a": 1}', "p.v1", "a") == {"profile": "p.v1", "a": 1}
     padded = b'{"profile": "p.v1", "a": 1}'.ljust(LIMIT)
     assert document(padded, "p.v1", "a")["a"] == 1
-    for raw in (padded + b" ", '{"profile": "p.v1", "a": 1}'):
+    oversized: list[Any] = [padded + b" ", '{"profile": "p.v1", "a": 1}']
+    for refused in oversized:
         with pytest.raises(ValueError, match="expected at most 4 MiB of original bytes"):
-            document(raw, "p.v1", "a")  # type: ignore[arg-type]
+            document(refused, "p.v1", "a")
     for raw in (b"\xff", b"[" * 200000, b"{"):
         with pytest.raises(ValueError, match="invalid UTF-8 JSON"):
             document(raw, "p.v1", "a")
