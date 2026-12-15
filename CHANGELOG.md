@@ -26,6 +26,14 @@ SCPN-QC-HAL — repository foundation
 
 ### Changed
 
+- The implemented capability is checked by the practice lanes of the repository standard: a second strict
+  type checker, an exhaustive import-layer contract, declared dependencies, complexity ceilings, doctests
+  of every public module, a test suite in random order with every warning an error, and a dead-code report
+  for review. Each blocking lane is a make target and a preflight check, and a test plants one violation
+  per lane.
+- `iq_wire.document` accepts any value as its document in its signature, as it already did at run time,
+  and the capture reader is split into its window, block and shot readers. No rule, limit or message
+  changes.
 - `src` joins every code gate: Ruff, formatting, strict mypy, Bandit, the hooks, the documentation renderer, coverage and the CodeQL analysis scope. The descriptor schema gains a closed capability entry and the monotone maturity invariant, the inventory grounds each capability in tracked files, and preflight reports the requirement set that applies.
 - Development tools move to ruff 0.17.7, playwright 1.66.0, types-Markdown 3.11.4.20261206, types-PyYAML
   6.0.12.20261206 and uv 0.13.14, in the direct pins, the hash lock and the dependency receipt. CI selects uv

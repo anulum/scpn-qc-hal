@@ -79,6 +79,7 @@ API_MODULES = frozenset(
         "wheel_boundary",
         "repro_build",
         "guard_mutation",
+        "dead_code_report",
         "scpn_qc_hal.iq_capture",
         "scpn_qc_hal.iq_wire",
         "scpn_qc_hal.command",

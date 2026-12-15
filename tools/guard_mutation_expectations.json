@@ -22,8 +22,23 @@
      "kind": "raise"
     },
     {
-     "count": 10,
+     "count": 3,
      "function": "load_capture",
+     "kind": "raise"
+    },
+    {
+     "count": 3,
+     "function": "_window",
+     "kind": "raise"
+    },
+    {
+     "count": 3,
+     "function": "_blocks",
+     "kind": "raise"
+    },
+    {
+     "count": 1,
+     "function": "_shots",
      "kind": "raise"
     }
    ],

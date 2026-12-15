@@ -21,6 +21,7 @@ from typing import Any
 
 import pytest
 from jsonschema import Draft202012Validator
+from jsonschema.protocols import Validator
 
 from scpn_qc_hal import iq_capture
 from scpn_qc_hal.iq_capture import SCHEMA_ID, Block, Capture, Shot, load_capture, main
@@ -203,11 +204,12 @@ def test_integration_outside_the_supported_range_is_refused() -> None:
 def test_block_count_limit_is_exact() -> None:
     """1 to 256 blocks are read; none, 257 or a non-list is refused."""
     assert len(_read(cap=_integrated(256, blocks=256)).blocks) == 256
-    for cap in (
+    refused: list[dict[str, Any]] = [
         _integrated(257, blocks=257),
         {**_cap(), "blocks": []},
         {**_cap(), "blocks": "all"},
-    ):
+    ]
+    for cap in refused:
         _refused("expected 1 to 256 acquisition blocks", cap=cap)
 
 
@@ -324,7 +326,7 @@ def test_module_runs_as_a_script(
     assert json.loads(capsys.readouterr().out)["profile"] == "iq-capture-readback.v1"
 
 
-def _validator() -> Draft202012Validator:
+def _validator() -> Validator:
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
     assert schema["$id"] == SCHEMA_ID
@@ -381,7 +383,7 @@ def test_every_readback_satisfies_the_schema(tmp_path: Path) -> None:
         {"extra": 1},
     ],
 )
-def test_the_schema_refuses_a_changed_readback(change: dict[str, object]) -> None:
+def test_the_schema_refuses_a_changed_readback(change: dict[str, Any]) -> None:
     """A readback with a changed constant, format, bound or field does not satisfy the schema."""
     report = _readback()
     assert list(_validator().iter_errors({**report, **change})) != []

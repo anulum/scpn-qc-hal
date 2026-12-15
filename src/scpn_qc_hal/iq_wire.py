@@ -16,6 +16,7 @@ import os
 import re
 import stat
 from pathlib import Path
+from typing import TypeIs
 
 __all__ = ["document", "fields", "ident", "integer", "number", "original", "pair", "sha"]
 
@@ -43,9 +44,22 @@ def sha(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+def _is_object(value: object) -> TypeIs[dict[str, object]]:
+    """Return whether ``value`` is a JSON object.
+
+    JSON parsing gives every key of an object as a string, so only the container is checked.
+    """
+    return isinstance(value, dict)
+
+
+def _is_array(value: object) -> TypeIs[list[object]]:
+    """Return whether ``value`` is a JSON array."""
+    return isinstance(value, list)
+
+
 def fields(obj: object, names: str) -> dict[str, object]:
     """Require a closed JSON object."""
-    if not isinstance(obj, dict) or obj.keys() != set(names.split()):
+    if not _is_object(obj) or obj.keys() != set(names.split()):
         raise ValueError(f"expected fields: {names}")
     return obj
 
@@ -59,7 +73,7 @@ def _unique(pairs: list[tuple[str, object]]) -> dict[str, object]:
     return result
 
 
-def document(raw: bytes, profile: str, names: str) -> dict[str, object]:
+def document(raw: object, profile: str, names: str) -> dict[str, object]:
     """Decode a closed versioned IQ document."""
     if not isinstance(raw, bytes) or len(raw) > LIMIT:
         raise ValueError("expected at most 4 MiB of original bytes")
@@ -101,7 +115,17 @@ def number(v: object) -> float:
 
 
 def pair(v: object) -> tuple[float, float]:
-    """Read two ordered numeric coordinates."""
-    if not isinstance(v, list) or len(v) != 2:
+    """Read two ordered numeric coordinates.
+
+    Examples
+    --------
+    >>> pair([1, -2.5])
+    (1.0, -2.5)
+    >>> pair([1, 2, 3])
+    Traceback (most recent call last):
+    ...
+    ValueError: expected coordinate pair
+    """
+    if not _is_array(v) or len(v) != 2:
         raise ValueError("expected coordinate pair")
     return number(v[0]), number(v[1])
