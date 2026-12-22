@@ -13,7 +13,8 @@ import copy
 import hashlib
 import io
 import json
-import runpy
+import os
+import subprocess
 import sys
 from importlib import resources
 from pathlib import Path
@@ -23,10 +24,13 @@ import pytest
 from jsonschema import Draft202012Validator
 from jsonschema.protocols import Validator
 
-from scpn_qc_hal import iq_capture
 from scpn_qc_hal.iq_capture import SCHEMA_ID, Block, Capture, Shot, load_capture, main
 
 ROOT = Path(__file__).resolve().parents[1]
+COVERED = [
+    *(sys.executable, "-m", "coverage", "run"),
+    *("--branch", "--parallel-mode", "--source=src"),
+]
 EX = ROOT / "examples/iq-capture"
 SCHEMA_PATH = ROOT / "schemas" / f"{SCHEMA_ID}.schema.json"
 META: dict[str, Any] = json.loads((EX / "metadata.json").read_bytes())
@@ -312,18 +316,25 @@ def test_entry_point_prints_the_readback_and_refusals(
     assert json.loads(capsys.readouterr().out)["shots"] == 3
 
 
-def test_module_runs_as_a_script(
-    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
-    """``python -m scpn_qc_hal.iq_capture`` exits with the entry point's code."""
-    monkeypatch.setattr(
-        sys, "argv", ["iq_capture", str(EX / "metadata.json"), str(EX / "capture.json")]
+def test_module_runs_as_a_script() -> None:
+    """``python -m scpn_qc_hal.iq_capture`` reads its process arguments and exits with the entry point's code."""
+    result = subprocess.run(
+        [
+            *COVERED,
+            "-m",
+            "scpn_qc_hal.iq_capture",
+            str(EX / "metadata.json"),
+            str(EX / "capture.json"),
+        ],
+        cwd=ROOT,
+        env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": str(ROOT / "src")},
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
     )
-    monkeypatch.delitem(sys.modules, iq_capture.__name__)
-    with pytest.raises(SystemExit) as raised:
-        runpy.run_module(iq_capture.__name__, run_name="__main__")
-    assert raised.value.code == 0
-    assert json.loads(capsys.readouterr().out)["profile"] == "iq-capture-readback.v1"
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["profile"] == "iq-capture-readback.v1"
 
 
 def _validator() -> Validator:
