@@ -67,6 +67,8 @@ def test_document_decodes_one_closed_versioned_object() -> None:
     for raw in (b"\xff", b"[" * 200000, b"{"):
         with pytest.raises(ValueError, match="invalid UTF-8 JSON"):
             document(raw, "p.v1", "a")
+    with pytest.raises(ValueError, match="^JSON integer has too many digits$"):
+        document(b'{"profile": "p.v1", "a": ' + b"9" * 5000 + b"}", "p.v1", "a")
     with pytest.raises(ValueError, match="duplicate JSON key"):
         document(b'{"profile": "p.v1", "profile": "p.v1", "a": 1}', "p.v1", "a")
     with pytest.raises(ValueError, match="unsupported IQ profile"):

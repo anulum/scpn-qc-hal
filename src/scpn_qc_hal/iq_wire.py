@@ -73,12 +73,20 @@ def _unique(pairs: list[tuple[str, object]]) -> dict[str, object]:
     return result
 
 
+def _integer(digits: str) -> int:
+    # The interpreter refuses to convert very long numbers with a text of its own.
+    try:
+        return int(digits)
+    except ValueError:
+        raise ValueError("JSON integer has too many digits") from None
+
+
 def document(raw: object, profile: str, names: str) -> dict[str, object]:
     """Decode a closed versioned IQ document."""
     if not isinstance(raw, bytes) or len(raw) > LIMIT:
         raise ValueError("expected at most 4 MiB of original bytes")
     try:
-        obj = json.loads(raw.decode("utf8"), object_pairs_hook=_unique)
+        obj = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_int=_integer)
     except (UnicodeError, RecursionError, json.JSONDecodeError) as exc:
         raise ValueError("invalid UTF-8 JSON") from exc
     data = fields(obj, "profile " + names)
