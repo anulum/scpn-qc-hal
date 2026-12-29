@@ -22,7 +22,7 @@ REPOSITORY_NAME = "SCPN-QC-HAL"
 LIFECYCLE = "public_repository"
 #: The canonical public remote: the lower-case repository name under the owner account.
 PUBLIC_REMOTE = "https://github.com/anulum/scpn-qc-hal"
-LOCK_SHA256 = "2e91142479407da198d6666cc3d912ee6fbcb09866d84d24e37b592f217f0294"
+LOCK_SHA256 = "d546c7beb3bb4c24f758954baaa2d796c4f5bcdd45677266a753ee3a04c1aae9"
 MAX_INPUT_BYTES = 1_048_576
 
 
